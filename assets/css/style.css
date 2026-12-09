@@ -29,7 +29,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -145,7 +145,15 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* ---------- Header ---------- */
-.site-header { position: relative; z-index: 20; padding: 18px 0 25px; background: var(--white); }
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  padding: 18px 0 25px;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  transition: padding .25s ease, box-shadow .25s ease;
+}
+.site-header.is-scrolled { padding: 10px 0; box-shadow: 0 6px 24px rgba(49, 39, 131, .12); }
+.mobile-menu { max-height: calc(100vh - 80px); overflow-y: auto; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .logo { position: relative; display: block; width: 300px; height: 51px; flex: none; }
@@ -435,12 +443,31 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .consult__people { position: absolute; left: 44px; top: -34px; width: 715px; max-width: none; }
 
 /* ---------- Footer ---------- */
-.site-footer { position: relative; z-index: 2; padding: 50px 0 54px; background: var(--tint); }
+.site-footer {
+  position: relative; z-index: 2;
+  padding: 56px 0 32px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 50%, var(--red) 50%, var(--red) 100%);
+}
+.site-footer__crest { position: absolute; right: -120px; bottom: -150px; width: 300px; transform: rotate(-12deg); pointer-events: none; }
+.site-footer .container { position: relative; }
 .site-footer__top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-nav ul { display: flex; flex-wrap: wrap; gap: 12px 30px; }
 .footer-nav a { font-size: 16px; line-height: 1.45; color: var(--blue); }
 .footer-nav a:hover { color: var(--red); }
-.site-footer__tagline { margin-top: 25px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--blue); }
+.site-footer__bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  margin-top: 32px; padding-top: 22px;
+  border-top: 1px solid rgba(49, 39, 131, .15);
+}
+.site-footer__tagline { font-size: 15px; line-height: 1.45; color: var(--blue); }
+.to-top { width: 44px; height: 44px; flex: none; border-radius: 50%; box-shadow: var(--red-shadow); transition: transform .25s var(--ease-out, ease); }
+.to-top img { width: 44px; height: 44px; transform: rotate(90deg); }
+.to-top:hover { transform: translateY(-4px); }
 
 /* ==========================================================================
    Responsive
@@ -480,7 +507,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .consult__visual { min-height: 0; height: clamp(320px, 70vw, 520px); overflow: hidden; margin-top: 24px; }
   .consult__people { position: relative; width: min(100%, 520px); margin: 0 auto; left: auto; top: 0; }
   .consult__crest { left: 50%; transform: translateX(-60%); top: 40px; }
-  .site-footer__top { flex-direction: column; align-items: flex-start; }
   .promo { background-size: auto 100%; }
   .promo__content { padding: 32px; }
 }
@@ -630,8 +656,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .hero__title-accent { margin-top: .25em; padding: .18em .4em .12em; }
 
   /* Кнопки в картках рівнів вміщуються в картку */
-  .btn--outline-light { width: 100%; padding: 10px 16px; font-size: 13px; }
-  .btn { white-space: normal; text-align: left; }
+  /* Усі кнопки в мобільній версії: однакова висота, зручні відступи, текст не впирається в краї */
+  .btn { height: 54px; padding: 8px 22px; font-size: 16px; gap: 10px; }
+  .btn--outline-light { width: 100%; padding: 8px 18px; font-size: 13px; }
+  .program-card, .field-card, .level-card { padding: 20px; }
+  .btn--wide { font-size: 14px; padding: 8px 18px; }
+  .btn--wide img { width: 14px; height: 14px; }
   .btn--cta { text-align: center; }
 
   /* Фото в банерах тягнеться на всю ширину, від лівого до правого краю */
@@ -642,5 +672,24 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
       url(../img/promo-graduate.webp) 4% top / auto 160% no-repeat,
       url(../img/promo-group.webp) center 30% / cover no-repeat;
   }
-  .promo--openday   { background-size: 190% auto; background-position: right bottom; padding-bottom: 58vw; }
+  /* «День відкритих дверей»: студенти по центру банера */
+  .promo--openday { background-image: none; padding-bottom: 74vw; }
+  .promo--openday::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 74vw;
+    background: url(../img/promo-students.webp) center top / 92% auto no-repeat;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-footer { text-align: center; padding: 44px 0 28px; }
+  .site-footer__top { flex-direction: column; align-items: center; gap: 24px; }
+  .footer-nav ul { justify-content: center; gap: 10px; }
+  .footer-nav a {
+    display: inline-block; padding: 8px 16px;
+    border-radius: var(--pill); background: var(--white);
+    font-size: 15px; box-shadow: 0 2px 10px rgba(49, 39, 131, .08);
+  }
+  .footer-nav a::after { display: none; }
+  .site-footer__bottom { flex-direction: column; gap: 16px; }
+  .site-footer__crest { right: 50%; transform: translateX(50%); bottom: -150px; width: 280px; }
 }

@@ -13,6 +13,14 @@
     track.innerHTML = html;
   });
 
+  /* Фіксована шапка: при прокручуванні стає компактнішою і з тінню */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 10); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* Мобільне меню */
   var burger = document.querySelector('.burger');
   var menu = document.getElementById('mobile-menu');

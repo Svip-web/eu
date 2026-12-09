@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body id="top">
 
 <!-- ============================================================
      header.php
@@ -425,6 +425,7 @@
      footer.php
      ============================================================ -->
 <footer class="site-footer">
+  <img class="site-footer__crest" src="assets/icons/crest-watermark.svg" alt="" aria-hidden="true">
   <div class="container">
     <div class="site-footer__top">
       <a class="logo" href="index.html" aria-label="Європейський університет — на головну">
@@ -442,7 +443,12 @@
         </ul>
       </nav>
     </div>
-    <p class="site-footer__tagline">Освітні програми — знайдіть свій наступний крок.</p>
+    <div class="site-footer__bottom">
+      <p class="site-footer__tagline">Освітні програми — знайдіть свій наступний крок.</p>
+      <a class="to-top" href="#top" aria-label="Нагору">
+        <img src="assets/icons/arrow-next.svg" alt="" width="44" height="44">
+      </a>
+    </div>
   </div>
 </footer>
 
