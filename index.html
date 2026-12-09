@@ -24,7 +24,8 @@
       <img class="logo__text" src="assets/icons/logo-text.svg" alt="Європейський університет" width="239" height="43">
     </a>
 
-    <form class="search" role="search" action="#">
+    <form class="search" role="search" action="dev.html">
+      <input type="hidden" name="p" value="search">
       <img src="assets/icons/search.svg" alt="" width="12" height="12">
       <label class="visually-hidden" for="search-input">Пошук освітньої програми</label>
       <input id="search-input" type="search" name="s" placeholder="Пошук освітньої програми">
@@ -35,14 +36,14 @@
         <li><a href="#catalog">Каталог</a></li>
         <li><a href="#discounts">Знижки</a></li>
         <li><a href="#branches">Філії</a></li>
-        <li><a href="#">Про університет</a></li>
+        <li><a href="dev.html?p=about">Про університет</a></li>
         <li><a href="#contacts">Контакти</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
-      <a class="icon-btn" href="#" aria-label="Обране"><img src="assets/icons/heart.svg" alt="" width="17" height="17"></a>
-      <a class="icon-btn" href="#" aria-label="Порівняння програм"><img src="assets/icons/compare-sm.svg" alt="" width="21" height="16"></a>
+      <a class="icon-btn icon-btn--fav" href="favorites.html" aria-label="Обрані програми"><img src="assets/icons/heart.svg" alt="" width="17" height="17"><span class="fav-count" data-fav-count hidden>0</span></a>
+      <a class="icon-btn" href="dev.html?p=compare" aria-label="Порівняння програм"><img src="assets/icons/compare-sm.svg" alt="" width="21" height="16"></a>
       <button class="lang" type="button" aria-label="Мова сайту">UA <img src="assets/icons/caret.svg" alt="" width="6" height="5"></button>
     </div>
 
@@ -55,8 +56,9 @@
       <li><a href="#catalog">Каталог</a></li>
       <li><a href="#discounts">Знижки</a></li>
       <li><a href="#branches">Філії</a></li>
-      <li><a href="#">Про університет</a></li>
+      <li><a href="dev.html?p=about">Про університет</a></li>
       <li><a href="#contacts">Контакти</a></li>
+      <li><a href="favorites.html">Обрані програми</a></li>
     </ul>
   </div>
 </header>
@@ -108,25 +110,25 @@
         <img class="level-card__img" src="assets/img/level-college.webp" alt="" width="313" height="240" loading="lazy">
         <h3 class="level-card__title">Коледж</h3>
         <p class="level-card__text">Здобудьте перший фах і почніть свій професійний шлях.</p>
-        <a class="btn btn--outline-light" href="#">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
+        <a class="btn btn--outline-light" href="dev.html?p=catalog">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
       </article>
       <article class="level-card">
         <img class="level-card__img" src="assets/img/level-bachelor.webp" alt="" width="313" height="240" loading="lazy">
         <h3 class="level-card__title">Бакалаврат</h3>
         <p class="level-card__text">Опануйте спеціальність і закладіть основу майбутньої кар’єри.</p>
-        <a class="btn btn--outline-light" href="#">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
+        <a class="btn btn--outline-light" href="dev.html?p=catalog">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
       </article>
       <article class="level-card">
         <img class="level-card__img" src="assets/img/level-master.webp" alt="" width="313" height="240" loading="lazy">
         <h3 class="level-card__title">Магістратура</h3>
         <p class="level-card__text">Поглибте фахові знання та розширте кар’єрні можливості.</p>
-        <a class="btn btn--outline-light" href="#">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
+        <a class="btn btn--outline-light" href="dev.html?p=catalog">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
       </article>
       <article class="level-card">
         <img class="level-card__img" src="assets/img/level-phd.webp" alt="" width="313" height="240" loading="lazy">
         <h3 class="level-card__title">Доктор філософії</h3>
         <p class="level-card__text">Проводьте власні дослідження та розпочинайте наукову кар’єру.</p>
-        <a class="btn btn--outline-light" href="#">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
+        <a class="btn btn--outline-light" href="dev.html?p=catalog">Переглянути програми <img src="assets/icons/list.svg" alt="" width="15" height="15"></a>
       </article>
     </div>
   </div>
@@ -149,12 +151,12 @@
 
     <div class="programs__list scroll-row">
       <!-- program-card.php -->
-      <article class="program-card">
+      <article class="program-card" data-program-id="program-1">
         <div class="program-card__media">
           <img src="assets/img/program.webp" alt="" width="328" height="240" loading="lazy">
           <span class="rating"><img src="assets/icons/star.svg" alt="" width="17" height="16"> 5.0</span>
           <div class="program-card__actions">
-            <button class="round-btn" type="button" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
+            <button class="round-btn round-btn--fav" type="button" data-fav-toggle aria-pressed="false" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
             <button class="round-btn round-btn--white" type="button" aria-label="Додати до порівняння"><img src="assets/icons/compare-sm.svg" alt="" width="21" height="16"></button>
           </div>
         </div>
@@ -168,15 +170,15 @@
         <p class="program-card__price">від 38 000 грн / рік</p>
         <div class="program-card__buttons">
           <a class="btn btn--red btn--wide" href="#contacts">Подати заявку <img src="assets/icons/document.svg" alt="" width="16" height="16"></a>
-          <a class="btn btn--outline btn--wide" href="#">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn--outline btn--wide" href="dev.html?p=program">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
         </div>
       </article>
-      <article class="program-card">
+      <article class="program-card" data-program-id="program-2">
         <div class="program-card__media">
           <img src="assets/img/program.webp" alt="" width="328" height="240" loading="lazy">
           <span class="rating"><img src="assets/icons/star.svg" alt="" width="17" height="16"> 5.0</span>
           <div class="program-card__actions">
-            <button class="round-btn" type="button" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
+            <button class="round-btn round-btn--fav" type="button" data-fav-toggle aria-pressed="false" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
             <button class="round-btn round-btn--white" type="button" aria-label="Додати до порівняння"><img src="assets/icons/compare-sm.svg" alt="" width="21" height="16"></button>
           </div>
         </div>
@@ -190,15 +192,15 @@
         <p class="program-card__price">від 38 000 грн / рік</p>
         <div class="program-card__buttons">
           <a class="btn btn--red btn--wide" href="#contacts">Подати заявку <img src="assets/icons/document.svg" alt="" width="16" height="16"></a>
-          <a class="btn btn--outline btn--wide" href="#">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn--outline btn--wide" href="dev.html?p=program">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
         </div>
       </article>
-      <article class="program-card">
+      <article class="program-card" data-program-id="program-3">
         <div class="program-card__media">
           <img src="assets/img/program.webp" alt="" width="328" height="240" loading="lazy">
           <span class="rating"><img src="assets/icons/star.svg" alt="" width="17" height="16"> 5.0</span>
           <div class="program-card__actions">
-            <button class="round-btn" type="button" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
+            <button class="round-btn round-btn--fav" type="button" data-fav-toggle aria-pressed="false" aria-label="Додати в обране"><img src="assets/icons/heart-circle.svg" alt="" width="34" height="34"></button>
             <button class="round-btn round-btn--white" type="button" aria-label="Додати до порівняння"><img src="assets/icons/compare-sm.svg" alt="" width="21" height="16"></button>
           </div>
         </div>
@@ -212,13 +214,13 @@
         <p class="program-card__price">від 38 000 грн / рік</p>
         <div class="program-card__buttons">
           <a class="btn btn--red btn--wide" href="#contacts">Подати заявку <img src="assets/icons/document.svg" alt="" width="16" height="16"></a>
-          <a class="btn btn--outline btn--wide" href="#">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn--outline btn--wide" href="dev.html?p=program">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>
         </div>
       </article>
     </div>
 
     <div class="programs__more">
-      <a class="btn btn--outline" href="#">Усі програми <img src="assets/icons/list-blue.svg" alt="" width="16" height="16"></a>
+      <a class="btn btn--outline" href="dev.html?p=catalog">Усі програми <img src="assets/icons/list-blue.svg" alt="" width="16" height="16"></a>
     </div>
 
     <!-- template-parts/promo-banner.php -->
@@ -226,7 +228,7 @@
       <div class="promo__content">
         <h2 class="promo__title">Знижки<br>і пільги</h2>
         <p class="promo__text">Дізнайтеся, які умови можуть вплинути на вартість навчання.</p>
-        <a class="btn btn--cta" href="#">
+        <a class="btn btn--cta" href="dev.html?p=discounts">
           Переглянути умови
           <span class="btn__icon"><img src="assets/icons/learning.svg" alt="" width="21" height="21"></span>
         </a>
@@ -251,19 +253,19 @@
         <span class="field-card__icon"><img src="assets/icons/field-business.svg" alt="" width="31" height="31"></span>
         <h3 class="field-card__title">Бізнес та управління</h3>
         <p class="field-card__text">Розвивайте бізнес, керуйте командами та ухвалюйте стратегічні рішення.</p>
-        <a class="btn btn--red btn--wide" href="#">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
+        <a class="btn btn--red btn--wide" href="dev.html?p=catalog">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
       </article>
       <article class="field-card">
         <span class="field-card__icon"><img src="assets/icons/field-social.svg" alt="" width="36" height="36"></span>
         <h3 class="field-card__title">Соціальні науки</h3>
         <p class="field-card__text">Досліджуйте поведінку людей, взаємодію в суспільстві та соціальні зміни.</p>
-        <a class="btn btn--red btn--wide" href="#">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
+        <a class="btn btn--red btn--wide" href="dev.html?p=catalog">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
       </article>
       <article class="field-card">
         <span class="field-card__icon"><img src="assets/icons/field-it.svg" alt="" width="34" height="34"></span>
         <h3 class="field-card__title">Інформаційні технології</h3>
         <p class="field-card__text">Опануйте програмування, працюйте з даними та створюйте цифрові рішення.</p>
-        <a class="btn btn--red btn--wide" href="#">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
+        <a class="btn btn--red btn--wide" href="dev.html?p=catalog">Перейти до каталогу <img src="assets/icons/list.svg" alt="" width="16" height="16"></a>
       </article>
     </div>
 
@@ -271,7 +273,7 @@
       <div class="promo__content">
         <h2 class="promo__title">День відкритих дверей</h2>
         <p class="promo__text">Познайомтеся з університетом та поставте свої запитання.</p>
-        <a class="btn btn--cta" href="#">
+        <a class="btn btn--cta" href="dev.html?p=openday">
           Дізнатися більше
           <span class="btn__icon"><img src="assets/icons/learning.svg" alt="" width="21" height="21"></span>
         </a>
@@ -308,7 +310,7 @@
       <div class="reviews__intro">
         <h2 class="reviews__title">Відгуки<br>студентів</h2>
         <p class="reviews__text"><strong>Завітайте на День відкритих дверей!</strong> Познайомтеся з викладачами, дізнайтеся про освітні програми й умови вступу та отримайте відповіді на свої запитання.</p>
-        <a class="btn btn--cta" href="#">
+        <a class="btn btn--cta" href="dev.html?p=openday">
           Дізнатися більше
           <span class="btn__icon"><img src="assets/icons/learning.svg" alt="" width="21" height="21"></span>
         </a>
@@ -437,9 +439,9 @@
           <li><a href="#catalog">Каталог</a></li>
           <li><a href="#discounts">Знижки і пільги</a></li>
           <li><a href="#branches">Філії</a></li>
-          <li><a href="#">Про університет</a></li>
+          <li><a href="dev.html?p=about">Про університет</a></li>
           <li><a href="#contacts">Контакти</a></li>
-          <li><a href="#">Правова інформація</a></li>
+          <li><a href="dev.html?p=legal">Правова інформація</a></li>
         </ul>
       </nav>
     </div>

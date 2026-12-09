@@ -147,3 +147,157 @@
 
   document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
 })();
+
+/* ==========================================================================
+   Обрані програми (поки зберігаються в браузері відвідувача;
+   у WordPress це замінить особистий кабінет)
+   ========================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'eu-favorites';
+  var ICON_OFF = 'assets/icons/heart-circle.svg';
+  var ICON_ON = 'assets/icons/heart-filled.svg';
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* приватний режим */ }
+  }
+  function has(id) { return load().some(function (p) { return p.id === id; }); }
+
+  function readCard(card) {
+    var q = function (sel) { var el = card.querySelector(sel); return el ? el.textContent.trim() : ''; };
+    var img = card.querySelector('.program-card__media > img');
+    return {
+      id: card.getAttribute('data-program-id'),
+      title: q('.program-card__title'),
+      desc: q('.program-card__desc'),
+      code: card.querySelector('.program-card__code') ? card.querySelector('.program-card__code').innerHTML : '',
+      price: q('.program-card__price'),
+      img: img ? img.getAttribute('src') : '',
+      tags: [].map.call(card.querySelectorAll('.tags li'), function (li) { return li.textContent.trim(); })
+    };
+  }
+
+  function setBtn(btn, on) {
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Прибрати з обраного' : 'Додати в обране');
+    var img = btn.querySelector('img');
+    if (img) img.src = on ? ICON_ON : ICON_OFF;
+  }
+
+  function updateCount() {
+    var n = load().length;
+    document.querySelectorAll('[data-fav-count]').forEach(function (el) {
+      el.textContent = n;
+      el.hidden = n === 0;
+    });
+  }
+
+  var toastTimer;
+  function toast(text) {
+    var t = document.querySelector('.toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.innerHTML = text;
+    t.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-shown'); }, 2600);
+  }
+
+  function toggle(card, btn) {
+    var id = card.getAttribute('data-program-id');
+    var list = load();
+    var on = !has(id);
+    if (on) {
+      list.push(readCard(card));
+      toast('Програму додано в обране. <a href="favorites.html">Переглянути</a>');
+    } else {
+      list = list.filter(function (p) { return p.id !== id; });
+      toast('Програму прибрано з обраного');
+    }
+    save(list);
+    setBtn(btn, on);
+    btn.classList.remove('is-pop'); void btn.offsetWidth; btn.classList.add('is-pop');
+    updateCount();
+    return on;
+  }
+
+  /* Картки на головній */
+  document.querySelectorAll('.program-card[data-program-id]').forEach(function (card) {
+    var btn = card.querySelector('[data-fav-toggle]');
+    if (!btn) return;
+    setBtn(btn, has(card.getAttribute('data-program-id')));
+    btn.addEventListener('click', function () { toggle(card, btn); });
+  });
+
+  /* Сторінка «Обрані програми» */
+  var box = document.querySelector('[data-favorites-list]');
+  if (box) {
+    var empty = document.querySelector('[data-favorites-empty]');
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    var render = function () {
+      var list = load();
+      box.innerHTML = list.map(function (p) {
+        return '<article class="program-card" data-program-id="' + esc(p.id) + '">' +
+          '<div class="program-card__media">' +
+            '<img src="' + esc(p.img) + '" alt="" width="328" height="240">' +
+            '<span class="rating"><img src="assets/icons/star.svg" alt="" width="17" height="16"> 5.0</span>' +
+            '<div class="program-card__actions">' +
+              '<button class="round-btn round-btn--fav" type="button" data-fav-toggle><img src="' + ICON_ON + '" alt="" width="34" height="34"></button>' +
+            '</div>' +
+          '</div>' +
+          '<p class="program-card__code">' + p.code + '</p>' +
+          '<h3 class="program-card__title">' + esc(p.title) + '</h3>' +
+          '<p class="program-card__desc">' + esc(p.desc) + '</p>' +
+          '<ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          '<p class="program-card__price">' + esc(p.price) + '</p>' +
+          '<div class="program-card__buttons">' +
+            '<a class="btn btn--red btn--wide" href="index.html#contacts">Подати заявку <img src="assets/icons/document.svg" alt="" width="16" height="16"></a>' +
+            '<a class="btn btn--outline btn--wide" href="dev.html?p=program">Детальніше <img src="assets/icons/info.svg" alt="" width="16" height="16"></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      box.querySelectorAll('.program-card').forEach(function (card) {
+        var btn = card.querySelector('[data-fav-toggle]');
+        setBtn(btn, true);
+        btn.addEventListener('click', function () {
+          var id = card.getAttribute('data-program-id');
+          save(load().filter(function (p) { return p.id !== id; }));
+          card.classList.add('is-removing');
+          updateCount();
+          toast('Програму прибрано з обраного');
+          setTimeout(render, 300);
+        });
+      });
+      if (empty) empty.hidden = list.length > 0;
+      box.hidden = list.length === 0;
+    };
+    render();
+  }
+
+  updateCount();
+  window.addEventListener('storage', updateCount);
+})();
+
+/* Сторінка «Розділ у розробці»: назва розділу з посилання */
+(function () {
+  var els = document.querySelectorAll('[data-dev-title]');
+  if (!els.length) return;
+  var names = {
+    about: 'Про університет', legal: 'Правова інформація', compare: 'Порівняння програм',
+    catalog: 'Каталог програм', program: 'Сторінка програми', discounts: 'Знижки і пільги',
+    openday: 'День відкритих дверей', search: 'Пошук програм'
+  };
+  var p = new URLSearchParams(location.search).get('p');
+  if (p && names[p]) {
+    els.forEach(function (el) { el.textContent = names[p]; });
+    document.title = names[p] + ' — розділ у розробці — Європейський університет';
+  }
+})();
