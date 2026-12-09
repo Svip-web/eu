@@ -53,3 +53,48 @@
     });
   }
 })();
+
+/* Поява блоків під час прокручування */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('js'); return; }
+
+  var groups = [
+    ['.section-head', 'up'],
+    ['.level-card', 'up', true],
+    ['.program-card', 'up', true],
+    ['.field-card', 'up', true],
+    ['.programs__more', 'up'],
+    ['.promo', 'zoom'],
+    ['.map-placeholder', 'zoom'],
+    ['.reviews__intro', 'left'],
+    ['.reviews__slider', 'right'],
+    ['.faq-item', 'right', true],
+    ['.consult-form', 'left'],
+    ['.consult__visual', 'right'],
+    ['.site-footer__top', 'up']
+  ];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      el.setAttribute('data-reveal', g[1]);
+      if (g[2]) el.style.setProperty('--reveal-delay', (i % 4) * 0.12 + 's');
+    });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('is-visible');
+      io.unobserve(el);
+      // коли поява завершилась, прибираємо затримку, щоб наведення спрацьовувало одразу
+      setTimeout(function () {
+        el.style.removeProperty('--reveal-delay');
+        el.removeAttribute('data-reveal');
+        el.classList.remove('is-visible');
+      }, 1600);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+})();
