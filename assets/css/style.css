@@ -32,6 +32,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   margin: 0;
+  padding-top: var(--header-h, 94px);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
@@ -146,7 +147,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* ---------- Header ---------- */
 .site-header {
-  position: sticky; top: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   padding: 18px 0 25px;
   background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(8px);
@@ -710,4 +711,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .field-card__icon { width: 50px; height: 50px; border-radius: 12px; margin-bottom: 18px; }
   .field-card__icon img { transform: scale(.72); }
   .field-card__title { font-size: 21px; min-height: 0; }
+}
+
+/* Маленьке фото в заголовку на телефоні — без анімації */
+@media (max-width: 860px) {
+  .hero__pill { animation: none; }
 }

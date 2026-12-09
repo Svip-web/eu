@@ -16,6 +16,14 @@
   /* Фіксована шапка: при прокручуванні стає компактнішою і з тінню */
   var header = document.querySelector('.site-header');
   if (header) {
+    // висота шапки, щоб вміст сторінки не ховався під нею
+    var setH = function () {
+      if (!header.classList.contains('is-scrolled')) {
+        document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+      }
+    };
+    setH();
+    window.addEventListener('resize', setH);
     var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 10); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
