@@ -721,3 +721,18 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @media (max-width: 860px) {
   .hero__pill { animation: none; }
 }
+/* Картка програми на телефоні — компактніша */
+@media (max-width: 600px) {
+  .program-card { padding: 14px; width: 280px; }
+  .program-card__media { margin-bottom: 14px; }
+  .program-card__media > img { height: 170px; border-radius: 16px; }
+  .program-card__media { border-radius: 16px; }
+  .program-card__title { margin-top: 6px; font-size: 20px; }
+  .program-card__desc { font-size: 15px; }
+  .tags { margin-top: 6px; gap: 6px; }
+  .tags li { height: 28px; font-size: 13px; padding: 0 10px; }
+  .program-card__price { margin-top: 10px; font-size: 21px; }
+  .program-card__buttons { gap: 6px; margin-top: 14px; }
+  .program-card__buttons .btn { height: 46px; padding: 6px 18px; font-size: 14px; }
+  .program-card__buttons .btn img { width: 13px; height: 13px; }
+}
