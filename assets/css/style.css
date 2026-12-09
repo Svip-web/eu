@@ -507,7 +507,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .consult__form-col { padding-bottom: 0; }
   .consult__visual { min-height: 0; height: clamp(320px, 70vw, 520px); overflow: hidden; margin-top: 24px; }
   .consult__people { position: relative; width: min(100%, 520px); margin: 0 auto; left: auto; top: 0; }
-  .consult__crest { left: 50%; transform: translateX(-60%); top: 40px; }
+  .consult__crest { left: 50%; transform: translateX(-50%); top: 24px; width: min(78%, 320px); }
   .promo { background-size: auto 100%; }
   .promo__content { padding: 32px; }
 }
