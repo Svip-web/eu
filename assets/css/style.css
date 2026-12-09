@@ -605,7 +605,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .level-card:hover, .program-card:hover, .field-card:hover, .review-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(49, 39, 131, .18);
+  box-shadow: 0 14px 32px -10px rgba(49, 39, 131, .22);
 }
 .level-card__img, .program-card__media > img { transition: transform .6s var(--ease-out); }
 .level-card { overflow: hidden; }
@@ -692,4 +692,22 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .footer-nav a::after { display: none; }
   .site-footer__bottom { flex-direction: column; gap: 16px; }
   .site-footer__crest { right: 50%; transform: translateX(50%); bottom: -150px; width: 280px; }
+}
+
+/* Тінь і підйом карток не обрізаються краєм слайдера */
+.scroll-row { padding-top: 14px; padding-bottom: 28px; margin-top: -14px; margin-bottom: -28px; }
+@media (max-width: 1099px) {
+  .scroll-row { margin-left: calc(var(--gutter) * -1); padding-left: var(--gutter); scroll-padding-left: var(--gutter); }
+}
+/* На сенсорних екранах картки не «залипають» піднятими після дотику */
+@media (hover: none) {
+  .level-card:hover, .program-card:hover, .field-card:hover, .review-card:hover { transform: none; box-shadow: none; }
+  .level-card:hover .level-card__img, .program-card:hover .program-card__media > img { transform: none; }
+  .btn:hover { transform: none; }
+}
+/* Іконки галузей у мобільній версії — менші й акуратніші */
+@media (max-width: 600px) {
+  .field-card__icon { width: 50px; height: 50px; border-radius: 12px; margin-bottom: 18px; }
+  .field-card__icon img { transform: scale(.72); }
+  .field-card__title { font-size: 21px; min-height: 0; }
 }
