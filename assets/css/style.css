@@ -1,9 +1,7 @@
 /* ==========================================================================
    Європейський університет — головна сторінка
    Макет: Figma "Desktop - 1" (1440px). Контейнер 1162px.
-   Шрифти: у макеті Futura PT та Minion Pro (платні). Тут їх безкоштовні
-   замінники Jost і EB Garamond; якщо є ліцензія/Adobe Fonts — достатньо
-   змінити змінні --font-sans і --font-serif нижче.
+   Шрифти: Futura PT та Minion Pro (файли в assets/fonts, див. fonts.css).
    ========================================================================== */
 
 :root {
@@ -17,8 +15,8 @@
   --black: #0a0a0a;
   --white: #fff;
 
-  --font-sans: "Futura PT", "Jost", "Century Gothic", Arial, sans-serif;
-  --font-serif: "Minion Pro", "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Futura PT", "Century Gothic", Arial, sans-serif;
+  --font-serif: "Minion Pro", Georgia, "Times New Roman", serif;
 
   --container: 1162px;
   --gutter: 20px;
