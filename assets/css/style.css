@@ -111,6 +111,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
 }
 .btn img { flex: none; }
+.btn { max-width: 100%; }
 .btn:hover { transform: translateY(-1px); }
 .btn--wide { width: 100%; }
 .btn--block { width: 100%; justify-content: center; }
@@ -212,6 +213,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--blue);
 }
+.hero__line { display: block; white-space: nowrap; }
 .hero__pill {
   display: inline-block;
   width: 2.23em; height: auto;
@@ -618,4 +620,27 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- Мобільні правки ---------- */
+@media (max-width: 600px) {
+  /* Заголовок першого екрана: три рівні рядки, без «висячих» слів */
+  .hero__title { font-size: min(7.3vw, 34px); line-height: 1.25; }
+  .hero__pill { width: 2.1em; }
+  .hero__title-accent { margin-top: .25em; padding: .18em .4em .12em; }
+
+  /* Кнопки в картках рівнів вміщуються в картку */
+  .btn--outline-light { width: 100%; padding: 10px 16px; font-size: 13px; }
+  .btn { white-space: normal; text-align: left; }
+  .btn--cta { text-align: center; }
+
+  /* Фото в банерах тягнеться на всю ширину, від лівого до правого краю */
+  .promo--discounts { background-image: none; padding-bottom: 58vw; }
+  .promo--discounts::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58vw;
+    background:
+      url(../img/promo-graduate.webp) 4% top / auto 160% no-repeat,
+      url(../img/promo-group.webp) center 30% / cover no-repeat;
+  }
+  .promo--openday   { background-size: 190% auto; background-position: right bottom; padding-bottom: 58vw; }
 }
