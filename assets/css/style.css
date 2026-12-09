@@ -666,12 +666,17 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .btn--cta { text-align: center; }
 
   /* Фото в банерах тягнеться на всю ширину, від лівого до правого краю */
-  .promo--discounts { background-image: none; padding-bottom: 58vw; }
+  .promo--discounts { background-image: none; padding-bottom: 74vw; }
+  /* групове фото з заокругленими краями */
   .promo--discounts::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58vw;
-    background:
-      url(../img/promo-graduate.webp) center top / auto 160% no-repeat,
-      url(../img/promo-group.webp) center 30% / cover no-repeat;
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 14px; height: 52vw;
+    border-radius: 16px;
+    background: url(../img/promo-group.webp) center 30% / cover no-repeat;
+  }
+  /* випускниця попереду: шапочка трохи виходить за верх фото */
+  .promo--discounts::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 14px; height: 70vw; border-radius: 0 0 16px 16px;
+    background: url(../img/promo-graduate.webp) center top / auto 125% no-repeat;
   }
   /* «День відкритих дверей»: студенти по центру банера */
   .promo--openday { background-image: none; padding-bottom: 74vw; }
