@@ -769,7 +769,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .toast a { color: #ffd900; text-decoration: underline; margin-left: 6px; }
 
 /* ---------- Внутрішні сторінки ---------- */
-.page-intro { padding: 40px 0 0; }
+.page-intro { padding: 40px 0 96px; }
+@media (max-width: 600px) { .page-intro { padding: 24px 0 56px; } }
 .breadcrumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .breadcrumbs a { color: var(--blue); }
 .breadcrumbs a:hover { color: var(--red); }
