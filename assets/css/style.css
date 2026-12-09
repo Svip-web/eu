@@ -796,6 +796,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .dev-page__crest { position: absolute; right: -60px; bottom: -80px; width: 320px; transform: rotate(-12deg); pointer-events: none; }
 .dev-page__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.dev-page__buttons .btn { width: 330px; justify-content: center; gap: 12px; }
 .dev-page__icon { animation: float 4s ease-in-out infinite; }
 @media (max-width: 600px) {
   .empty-state, .dev-page { padding: 44px 18px; border-radius: 28px; }
