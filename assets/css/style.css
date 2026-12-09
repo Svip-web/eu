@@ -238,13 +238,20 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* ---------- Levels ---------- */
-.levels__list { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-/* На широких екранах усі 4 картки вміщуються повністю, без обрізання */
-@media (min-width: 1100px) {
-  .levels__list { margin-right: 0; padding-right: 0; overflow: visible; }
-  .levels__list > .level-card { flex: 1 1 0; width: auto; min-width: 0; padding: 20px; }
-  .level-card .btn { align-self: stretch; padding: 10px 14px; gap: 8px; }
+/* Ряд карток виходить за межі контейнера до правого краю екрана, як у макеті */
+.levels__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.levels__top .section-head { margin-bottom: 0; }
+.levels__nav { display: flex; gap: 12px; flex: none; }
+.levels__list {
+  margin-right: calc((100% - 100vw) / 2 - var(--gutter));
+  padding-right: var(--gutter);
+  scroll-behavior: smooth;
+  cursor: grab;
 }
+.levels__list.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.levels__list.is-dragging a { pointer-events: none; }
+.slider-btn:disabled { opacity: .35; cursor: default; transform: none; }
+
 .level-card {
   width: 361px;
   padding: 24px;
@@ -257,6 +264,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .level-card__title { font-family: var(--font-serif); font-weight: 600; font-size: 22px; line-height: 1.45; text-transform: uppercase; }
 .level-card__text { margin-top: 8px; margin-bottom: 16px; font-size: 16px; line-height: 1.5; }
 .level-card .btn { align-self: flex-start; margin-top: auto; }
+.level-card img { -webkit-user-drag: none; user-select: none; }
 
 /* ---------- Ticker ---------- */
 .ticker { height: 65px; background: var(--red); overflow: hidden; display: flex; align-items: center; }
@@ -476,6 +484,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 @media (max-width: 600px) {
   :root { --gutter: 16px; }
+  .levels__nav { display: none; }
   .logo { width: 220px; height: 37px; }
   .logo__mark { width: 32.8px; height: 37px; }
   .header-actions .icon-btn { display: none; }

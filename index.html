@@ -93,11 +93,17 @@
   <img class="decor decor--levels-left" src="assets/icons/crest-watermark.svg" alt="" aria-hidden="true">
   <img class="decor decor--levels-right" src="assets/icons/crest-watermark.svg" alt="" aria-hidden="true">
   <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">Оберіть рівень навчання</h2>
-      <p class="section-sub">Знайдіть наступний крок своєї освітньої траєкторії.</p>
+    <div class="levels__top" data-slider>
+      <div class="section-head">
+        <h2 class="section-title">Оберіть рівень навчання</h2>
+        <p class="section-sub">Знайдіть наступний крок своєї освітньої траєкторії.</p>
+      </div>
+      <div class="levels__nav">
+        <button type="button" class="slider-btn" data-slider-prev aria-label="Попередні картки"><img src="assets/icons/arrow-prev-blue.svg" alt="" width="56" height="56"></button>
+        <button type="button" class="slider-btn slider-btn--next" data-slider-next aria-label="Наступні картки"><img src="assets/icons/arrow-next.svg" alt="" width="56" height="56"></button>
+      </div>
     </div>
-    <div class="levels__list scroll-row">
+    <div class="levels__list scroll-row" data-slider-track="levels">
       <article class="level-card">
         <img class="level-card__img" src="assets/img/level-college.webp" alt="" width="313" height="240" loading="lazy">
         <h3 class="level-card__title">Коледж</h3>
@@ -307,7 +313,7 @@
           <span class="btn__icon"><img src="assets/icons/learning.svg" alt="" width="21" height="21"></span>
         </a>
       </div>
-      <div class="reviews__slider">
+      <div class="reviews__slider" data-slider>
         <div class="reviews__track" data-slider-track>
           <article class="review-card">
             <div class="review-card__head">

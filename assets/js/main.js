@@ -30,18 +30,51 @@
     });
   }
 
-  /* Слайдер відгуків: стрілки гортають на одну картку */
-  var track = document.querySelector('[data-slider-track]');
-  if (track) {
+  /* Слайдери: стрілки гортають на одну картку; ряд рівнів можна тягнути мишкою */
+  document.querySelectorAll('[data-slider]').forEach(function (box) {
+    var track = box.querySelector('[data-slider-track]') ||
+      (box.nextElementSibling && box.nextElementSibling.matches('[data-slider-track]') ? box.nextElementSibling : null);
+    if (!track) return;
+    var prev = box.querySelector('[data-slider-prev]');
+    var next = box.querySelector('[data-slider-next]');
     var step = function () {
-      var card = track.querySelector('.review-card');
+      var card = track.firstElementChild;
       return card ? card.getBoundingClientRect().width + 16 : 300;
     };
-    var prev = document.querySelector('[data-slider-prev]');
-    var next = document.querySelector('[data-slider-next]');
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
     if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
     if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
-  }
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    if (track.getAttribute('data-slider-track') === 'levels') {
+      var startX = 0, startLeft = 0, down = false, moved = false;
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+        if (moved) track.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('pointerup', function () {
+        if (!down) return;
+        down = false;
+        if (moved) {
+          track.classList.remove('is-dragging');
+          var s = step();
+          track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: 'smooth' });
+        }
+      });
+    }
+  });
 
   /* Форма консультації: поки сайт статичний, лише показуємо підтвердження */
   var form = document.querySelector('.consult-form');
