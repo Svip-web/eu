@@ -238,7 +238,13 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 /* ---------- Levels ---------- */
-.levels__list { margin-right: calc((min(100vw, 1440px) - 100%) / -2 - var(--gutter)); padding-right: var(--gutter); }
+.levels__list { margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+/* На широких екранах усі 4 картки вміщуються повністю, без обрізання */
+@media (min-width: 1100px) {
+  .levels__list { margin-right: 0; padding-right: 0; overflow: visible; }
+  .levels__list > .level-card { flex: 1 1 0; width: auto; min-width: 0; padding: 20px; }
+  .level-card .btn { align-self: stretch; padding: 10px 14px; gap: 8px; }
+}
 .level-card {
   width: 361px;
   padding: 24px;
