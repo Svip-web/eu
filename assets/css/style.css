@@ -376,6 +376,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .review-card__head { display: flex; align-items: center; gap: 12px; }
 .review-card__head img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.review-card__avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--tag); font-family: var(--font-serif); font-weight: 600; font-size: 20px; color: var(--blue); }
 .review-card__head h3 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.45; text-transform: uppercase; color: var(--blue); }
 .review-card__text { font-size: 20px; line-height: 1.4; color: var(--muted); }
 .badge { display: inline-flex; padding: 6px 12px; border-radius: var(--pill); background: var(--red); font-weight: 700; font-size: 16px; line-height: 1.45; color: var(--white); white-space: nowrap; }
