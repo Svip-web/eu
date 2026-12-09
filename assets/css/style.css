@@ -670,15 +670,19 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .promo--discounts::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58vw;
     background:
-      url(../img/promo-graduate.webp) 4% top / auto 160% no-repeat,
+      url(../img/promo-graduate.webp) center top / auto 160% no-repeat,
       url(../img/promo-group.webp) center 30% / cover no-repeat;
   }
   /* «День відкритих дверей»: студенти по центру банера */
   .promo--openday { background-image: none; padding-bottom: 74vw; }
   .promo--openday::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 74vw;
-    background: url(../img/promo-students.webp) center top / 92% auto no-repeat;
+    background:
+      url(../img/promo-students.webp) center top / 92% auto no-repeat,
+      url(../icons/crest-white.svg) center 0 / 104% auto no-repeat;
   }
+  .promo--openday { padding-bottom: 96vw; }
+  .promo--openday::before { height: 96vw; background-position: center 22vw, center 0; }
 }
 
 @media (max-width: 860px) {
